@@ -11,7 +11,7 @@ public class SupportWorkspaceFilter extends OncePerRequestFilter {
  static final Set<String> PAGES=Set.of("/","/index.html","/work.html","/knowledge.html","/changes.html","/inventory.html","/operations.html");
  @Override protected void doFilterInternal(HttpServletRequest r,HttpServletResponse res,FilterChain chain)throws ServletException,IOException{
   String p=r.getServletPath();
-  boolean page=PAGES.contains(p),api=p.startsWith("/api/support/")&&!Set.of("/api/support/login","/api/support/logout").contains(p);
+  boolean page=PAGES.contains(p),api=(p.startsWith("/api/support/")&&!Set.of("/api/support/login","/api/support/logout").contains(p))||p.equals("/api/work")||p.startsWith("/api/work/");
   if(!page&&!api){chain.doFilter(r,res);return;}
   res.setHeader("Cache-Control","no-store");
   try{

@@ -1,2 +1,3 @@
 # UNIQ Service Desk staged integration
 Named SupportAccess Hub login, UNIQ_ITSM grant revalidation, workspace page and support API guard, L1 incident creation and L2/L3 mutation policy. The existing machine-to-machine /api/integration/autosys/incidents endpoint remains separately authenticated; do not reuse its secret for hub authentication. Configure UNIQ_ITSM_INTEGRATION_KEY in hub and service. Verify all workspace aliases, HTTP routes, legacy tests, browser actions and automated monitoring clients before merge. No database changes or deployment.
+Legacy /api/work endpoints now included in the same role and mutation guard. Machine integration retains its own separate authentication. Tests staged, not executed.
