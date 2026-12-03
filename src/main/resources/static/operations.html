@@ -1,4 +1,13 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Events & Reporting</title><style>*{box-sizing:border-box}body{margin:0;background:#eef3f5;color:#173047;font:15px system-ui}header{background:#153b36;color:white;padding:20px}header a{color:#b5f4ce}main{max-width:1100px;margin:auto;padding:16px}section{background:white;padding:16px;margin:12px 0;border:1px solid #cbd8d9;border-radius:7px}label{display:block;margin:8px 0}input,select,textarea,button{font:inherit;padding:9px;border:1px solid #a6b8bd;border-radius:4px;max-width:100%}textarea{width:100%;min-height:85px}button{background:#17694e;color:white;cursor:pointer}table{border-collapse:collapse;width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}.scroll{overflow:auto}#msg{color:#a03917}</style><link rel="stylesheet" href="/workspace.css"></head><body><header><h1>Events &amp; Reporting</h1><a href="/">Incident Management</a> · <a href="/login.html">Sign in</a></header><main><p id="msg" role="status"></p><section><h2>Simulated monitoring events</h2><button id="samples">Load six training incidents</button> <button id="modules">Load module training samples</button><p>Automatic incident creation is disabled on restart. Critical and High events only; maximum ten incidents per hour, five-minute duplicate window.</p><label><input type="checkbox" id="auto" disabled> Enable automatic incident creation</label><form id="event"><label>Application <select name="application"><option>IBS</option><option>EIMP</option></select></label><label>Rule <input name="rule" required maxlength="60" placeholder="DB_TIMEOUT"></label><label>Severity <select name="severity"><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select></label><label>Message <textarea name="message" required maxlength="1000"></textarea></label><button>Submit simulated event</button></form><div class="scroll" id="events"></div></section><section><h2>Live monitoring preview</h2><p>Read-only synchronization; no incidents are created. Upstream credentials must be configured on the server.</p><button id="sync">Synchronize IBS &amp; EIMP</button><div id="syncResult" role="status"></div><h3>Monitoring incident delivery</h3><p>On-demand IBS HTTP error rules and EIMP eligible alerts. Upstream alerts may include simulated failures.</p><label><input type="checkbox" id="liveEnabled" disabled> Enable monitoring incident delivery</label><button id="deliver" disabled> Synchronize and create eligible incidents</button><div id="deliveryResult" role="status"></div></section><section><h2>Incident reporting</h2><button id="refresh">Refresh events and reports</button><div id="metrics"></div><h3>Priority distribution</h3><div id="priority"></div><h3>Application distribution</h3><div id="application"></div><h3>Open SLA escalation queue</h3><div id="escalation"></div><p>MTTA is time to first response; MTTR is time to recorded resolution, including elapsed hold time. Escalation queue is informational only.</p></section></main><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Events & Reporting</title><style>*{box-sizing:border-box}body{margin:0;background:#eef3f5;color:#173047;font:15px system-ui}header{background:#153b36;color:white;padding:20px}header a{color:#b5f4ce}main{max-width:1100px;margin:auto;padding:16px}section{background:white;padding:16px;margin:12px 0;border:1px solid #cbd8d9;border-radius:7px}label{display:block;margin:8px 0}input,select,textarea,button{font:inherit;padding:9px;border:1px solid #a6b8bd;border-radius:4px;max-width:100%}textarea{width:100%;min-height:85px}button{background:#17694e;color:white;cursor:pointer}table{border-collapse:collapse;width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}.scroll{overflow:auto}#msg{color:#a03917}</style><link rel="stylesheet" href="/workspace.css"></head><body><header><h1>Events &amp; Reporting</h1><a href="/">Incident Management</a> · <a href="/login.html">Sign in</a></header><main><p id="msg" role="status"></p><section><h2>Simulated monitoring events</h2><button id="samples">Load six training incidents</button> <button id="modules">Load module training samples</button><p>Automatic incident creation is disabled on restart. Critical and High events only; maximum ten incidents per hour, five-minute duplicate window.</p><label><input type="checkbox" id="auto" disabled> Enable automatic incident creation</label><form id="event"><label>Application <select name="application"><option>IBS</option><option>EIMP</option></select></label><label>Rule <input name="rule" required maxlength="60" placeholder="DB_TIMEOUT"></label><label>Severity <select name="severity"><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select></label><label>Message <textarea name="message" required maxlength="1000"></textarea></label><button>Submit simulated event</button></form><div class="scroll" id="events"></div></section><section><h2>Live monitoring preview</h2><p>Read-only synchronization; no incidents are created. Upstream credentials must be configured on the server.</p><button id="sync">Synchronize IBS &amp; EIMP</button><div id="syncResult" role="status"></div><h3>Monitoring incident delivery</h3><p>On-demand IBS HTTP error rules and EIMP eligible alerts. Upstream alerts may include simulated failures.</p><label><input type="checkbox" id="liveEnabled" disabled> Enable monitoring incident delivery</label><button id="deliver" disabled> Synchronize and create eligible incidents</button><div id="deliveryResult" role="status"></div></section><section><h2>Incident reporting</h2><button id="refresh">Refresh events and reports</button><div id="metrics"></div><h3>Priority distribution</h3><div id="priority"></div><h3>Application distribution</h3><div id="application"></div><h3>Open SLA escalation queue</h3><div id="escalation"></div><p>MTTA is time to first response; MTTR is time to recorded resolution, including elapsed hold time. Escalation queue is informational only.</p></section><section id="periodReports"><h2>Daily, weekly and SLA reports</h2>
+<form id="reportFilters"><label>Report <select id="reportType"><option value="daily">Daily incidents</option><option value="weekly">Weekly incidents</option><option value="sla-day">Daily SLA compliance</option><option value="sla-week">Weekly SLA compliance</option></select></label>
+<label>Date (IST) <input type="date" id="reportDate" required></label>
+<label>Application <select id="reportApp"><option value="">All applications</option><option>IBS</option><option>EIMP</option></select></label>
+<label>Priority <select id="reportPriority"><option value="">All priorities</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option><option>P5</option></select></label>
+<label>Current state <select id="reportState"><option value="">All states</option><option>New</option><option>In Progress</option><option>On Hold</option><option>Resolved</option><option>Closed</option></select></label>
+<button>Run report</button></form>
+<p id="reportStatus" role="status"></p><button type="button" id="summaryCsv" disabled>Download report summary CSV</button><div id="reportSummary" class="scroll"></div>
+<h3 id="reportDetailsHeading">Incident drill-down</h3><button type="button" id="reportCsv" disabled>Download CSV</button>
+<div id="reportDetails" class="scroll"></div></section></main><script>
 const $=id=>document.getElementById(id),api='/api/support/operations';let busy=false;
 function node(tag,t){const n=document.createElement(tag);n.textContent=t??'';return n}
 async function call(path,method='GET',body){const r=await fetch(api+path,{method,cache:'no-store',headers:{'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});if(!r.ok)throw Error(r.status===401?'Support login required.':'HTTP '+r.status+' — check fields or capacity');return r.json()}
@@ -11,4 +20,170 @@ async function liveSettings(){try{const d=await liveCall('settings');$('liveEnab
 $('liveEnabled').onchange=async()=>{const v=$('liveEnabled').checked;$('liveEnabled').disabled=true;$('deliver').disabled=true;try{await liveCall('settings','PUT',{liveEnabled:v})}catch(e){$('deliveryResult').textContent=e.message}await liveSettings()};
 $('deliver').onclick=async()=>{if(!confirm('Create training Service Desk incidents from eligible monitoring alerts?'))return;$('deliver').disabled=true;$('liveEnabled').disabled=true;try{const d=await liveCall('sync','POST');$('deliveryResult').textContent='IBS: '+d.IBS.status+' | EIMP: '+d.EIMP.status+' | Created: '+(d.createdIncidentIds.join(', ')||'None')+' | Delivery failures: '+(d.deliveryFailures.join(', ')||'None');await load()}catch(e){$('deliveryResult').textContent=e.message}finally{await liveSettings()}};
 $('refresh').onclick=()=>{load();liveSettings()};load();liveSettings();
+
+const reportDay = 86400000;
+const reportZone = 'Asia/Kolkata';
+const reportDateFormat = new Intl.DateTimeFormat('en-GB', {timeZone: reportZone, dateStyle: 'medium', timeStyle: 'short'});
+const reportIsoDate = new Intl.DateTimeFormat('sv-SE', {timeZone: reportZone});
+const reportTimestamp = value => value ? Date.parse(value) : NaN;
+const reportDateText = value => Number.isFinite(value) ? reportDateFormat.format(value) : '—';
+function reportWindow(date, weekly) {
+  let start = Date.parse(date + 'T00:00:00+05:30');
+  if (weekly) {
+    const day = new Date(date + 'T00:00:00Z').getUTCDay();
+    start -= ((day + 6) % 7) * reportDay;
+  }
+  return [start, start + (weekly ? 7 : 1) * reportDay];
+}
+function makeReport(tickets, type, start, end, now) {
+  const sla = type.startsWith('sla-');
+  const weekly = type.endsWith('week') || type === 'weekly';
+  const endAt = Math.min(end, now + 1);
+  const within = (value, from, to) => value >= from && value < to;
+  const dated = tickets.map(t => ({ticket:t, created:reportTimestamp(t.created), resolved:reportTimestamp(t.resolved)}));
+  const summary = [];
+  const add = (label, rows) => summary.push({label, rows});
+  if (sla) {
+    for (const [name, deadline, completion] of [['Response','responseDeadline','responded'],['Resolution','deadline','resolved']]) {
+      const tracked = tickets.map(t => ({ticket:t, due:reportTimestamp(t[deadline]), completed:reportTimestamp(t[completion])}))
+        .filter(r => Number.isFinite(r.due));
+      const met = tracked.filter(r => within(r.completed, start, endAt) && r.completed <= r.due);
+      const missed = tracked.filter(r => within(r.due, start, endAt) && !(r.completed <= r.due));
+      const near = start <= now && now < end
+        ? tracked.filter(r => !(r.completed <= now) && r.due > now && r.due <= now + 4 * 3600000) : [];
+      add(name + ' met', met);
+      add(name + ' breached', missed);
+      add(name + ' due within 4 hours', near);
+      const counted = met.length + missed.length;
+      summary[summary.length - 3].rate = counted ? (100 * met.length / counted).toFixed(1) + '%' : '—';
+    }
+    return summary;
+  }
+  const opened = dated.filter(r => within(r.created, start, endAt));
+  const resolved = dated.filter(r => within(r.resolved, start, endAt));
+  const backlog = cutoff => dated.filter(r => r.created < cutoff && !(r.resolved < cutoff));
+  add('Opened', opened);
+  add('Resolved', resolved);
+  add('Opening backlog', start > now ? [] : backlog(start));
+  add(end <= now ? 'Closing backlog' : 'Backlog so far', start > now ? [] : backlog(endAt));
+  if (weekly) {
+    for (let day = start; day < endAt; day += reportDay) {
+      const label = reportIsoDate.format(day);
+      const next = Math.min(endAt, day + reportDay);
+      add(label + ' opened', opened.filter(r => within(r.created, day, next)));
+      add(label + ' resolved', resolved.filter(r => within(r.resolved, day, next)));
+    }
+    for (const priority of ['P1','P2','P3','P4','P5']) add(priority + ' opened', opened.filter(r => r.ticket.priority === priority));
+  }
+  return summary;
+}
+function reportCsvCell(value) {
+  let text = String(value ?? '');
+  if (/^[\t\r\n]|^\s*[=+\-@]/.test(text)) text = "'" + text;
+  return '"' + text.replaceAll('"', '""') + '"';
+}
+let exportReport = null, exportSummary = null;
+function reportTable(target, headers, rows) {
+  const result = node('table');
+  const heading = result.createTHead().insertRow();
+  for (const header of headers) {
+    const cell = node('th', header);
+    cell.scope = 'col';
+    heading.append(cell);
+  }
+  const body = result.createTBody();
+  for (const values of rows) {
+    const row = body.insertRow();
+    for (const value of values) {
+      const cell = row.insertCell();
+      if (value instanceof Node) cell.append(value);
+      else cell.textContent = value;
+    }
+  }
+  $(target).replaceChildren(result);
+}
+const reportHeaders = ['Incident','Application','Priority','Current state','Summary','Created (IST)','First response (IST)','Resolved (IST)','Response deadline (IST)','Resolution deadline (IST)'];
+function reportRow(ticket) {
+  return [ticket.id, ticket.application, ticket.priority, ticket.state, ticket.title,
+    ...['created','responded','resolved','responseDeadline','deadline'].map(key => reportDateText(reportTimestamp(ticket[key])))];
+}
+function drillReport(group, period, type) {
+  $('reportDetailsHeading').textContent = group.label + ' incidents';
+  const rows = group.rows.map(({ticket}) => reportRow(ticket));
+  reportTable('reportDetails', reportHeaders, group.rows.map(({ticket}, idx) => {
+    const detail = node('details');
+    detail.append(node('summary', ticket.id), node('p', ticket.description || 'No description.'));
+    const history = node('ul');
+    for (const note of ticket.notes ?? []) history.append(node('li', reportDateText(reportTimestamp(note.time)) + ' · ' + (note.text ?? '')));
+    if (!history.children.length) history.append(node('li', 'No activity recorded.'));
+    detail.append(node('strong', 'Activity history'), history);
+    return [detail, ...rows[idx].slice(1)];
+  }));
+  if (!rows.length) $('reportDetails').append(node('p', 'No incidents match this group.'));
+  exportReport = {rows, period, type, group:group.label};
+  $('reportCsv').disabled = false;
+}
+function downloadReportCsv(filename, records) {
+  const csv = records.map(row => row.map(reportCsvCell).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\ufeff', csv], {type:'text/csv;charset=utf-8'}));
+  const link = node('a');
+  link.href = url;
+  link.download = filename + '.csv';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+$('summaryCsv').onclick = () => {
+  if (!exportSummary) return;
+  const {groups, period, type} = exportSummary;
+  downloadReportCsv('uniq-' + type + '-' + period, [['Report','Period','Metric','Count','Compliance'],
+    ...groups.map(group => [type, period, group.label, group.rows.length, group.rate ?? ''])]);
+};
+$('reportCsv').onclick = () => {
+  if (!exportReport) return;
+  const {rows, period, type, group} = exportReport;
+  downloadReportCsv('uniq-' + type + '-' + period + '-' + group.toLowerCase().replace(/[^a-z0-9]+/g,'-'),
+    [['Report','Period','Group',...reportHeaders], ...rows.map(row => [type, period, group, ...row])]);
+};
+$('reportDate').value = reportIsoDate.format(Date.now());
+$('reportFilters').onsubmit = async event => {
+  event.preventDefault();
+  const button = event.currentTarget.querySelector('button');
+  const type = $('reportType').value;
+  const date = $('reportDate').value;
+  const app = $('reportApp').value, priority = $('reportPriority').value, state = $('reportState').value;
+  const [start,end] = reportWindow(date, type === 'weekly' || type === 'sla-week');
+  const period = reportIsoDate.format(start);
+  $('reportSummary').replaceChildren();
+  $('reportDetails').replaceChildren();
+  $('reportDetailsHeading').textContent = 'Incident drill-down';
+  exportReport = null;
+  exportSummary = null;
+  $('summaryCsv').disabled = true;
+  $('reportCsv').disabled = true;
+  $('reportStatus').textContent = 'Loading incidents…';
+  button.disabled = true;
+  try {
+    const response = await fetch('/api/support/tickets', {cache:'no-store'});
+    if (!response.ok) throw Error(response.status === 401 || response.status === 403 ? 'Sign in to view reports.' : 'Could not load incidents (HTTP ' + response.status + ').');
+    const tickets = (await response.json()).filter(t => (!app || t.application === app) && (!priority || t.priority === priority) && (!state || t.state === state));
+    const groups = makeReport(tickets, type, start, end, Date.now());
+    exportSummary = {groups, period, type};
+    $('summaryCsv').disabled = false;
+    reportTable('reportSummary', ['Metric','Incidents','Compliance'], groups.map(group => {
+      const drill = node('button', String(group.rows.length));
+      drill.type = 'button';
+      drill.setAttribute('aria-label', group.label + ': ' + group.rows.length + ' incidents');
+      drill.onclick = () => drillReport(group, period, type);
+      return [group.label, drill, group.rate ?? '—'];
+    }));
+    $('reportStatus').textContent = period + (end-start > reportDay ? ' to ' + reportIsoDate.format(end-reportDay) : '') + ' IST · Select a count to see and export its incidents.'
+      + (type.startsWith('sla-') ? ' Compliance is met ÷ (met + breached). Met targets count on completion; breaches count on the missed deadline. Due-soon counts apply to the current period.' : ' Backlog uses recorded creation and resolution timestamps.');
+  } catch(error) {
+    $('reportStatus').textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+};
 </script></body><script src="/workspace.js"></script></html>
