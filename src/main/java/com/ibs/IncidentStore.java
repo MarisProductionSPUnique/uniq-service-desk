@@ -68,7 +68,10 @@ final class IncidentStore {
     }
 
     private ResponseStatusException unavailable(SQLException error) {
-        log.warn("Incident storage SQL state: {}", error.getSQLState());
+        Throwable cause = error;
+        while (cause.getCause() != null) cause = cause.getCause();
+        log.warn("Incident storage SQL state: {}; connection error type: {}",
+                error.getSQLState(), cause.getClass().getSimpleName());
         return new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Incident storage unavailable");
     }
 

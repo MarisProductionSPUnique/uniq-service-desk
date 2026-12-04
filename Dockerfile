@@ -15,6 +15,8 @@ FROM eclipse-temurin:17-jre
 COPY --from=tailscale /usr/local/bin/tailscale /usr/local/bin/tailscale
 COPY --from=tailscale /usr/local/bin/tailscaled /usr/local/bin/tailscaled
 RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+COPY db/supabase-public-ca.crt /tmp/supabase-public-ca.crt
+RUN keytool -importcert -noprompt -cacerts -storepass changeit -alias supabase-root-2021 -file /tmp/supabase-public-ca.crt
 WORKDIR /app
 COPY --from=build /app/target/banking-1.0.0.jar app.jar
 EXPOSE 8080
