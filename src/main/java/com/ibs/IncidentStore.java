@@ -23,6 +23,19 @@ final class IncidentStore {
     private long sequence = 1000;
     private final String url = System.getenv("ITSM_INCIDENT_JDBC_URL");
 
+    IncidentStore() {
+        if (url != null && !url.isBlank()) {
+            transact(tx -> {
+                try (var statement = tx.connection.prepareStatement(
+                        "SELECT 1 FROM uniq_itsm.incident LIMIT 1")) {
+                    statement.executeQuery().close();
+                }
+                return null;
+            });
+            log.info("Supabase incident storage is ready");
+        }
+    }
+
     @FunctionalInterface
     interface Work<T> { T run(Transaction transaction) throws SQLException; }
 
